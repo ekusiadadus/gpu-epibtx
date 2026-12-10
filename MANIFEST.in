@@ -1,0 +1,4 @@
+include CMakeLists.txt
+recursive-include native *.cu *.cuh
+recursive-include benchmarks *.cu *.py
+recursive-include tests *.py *.cpp CMakeLists.txt

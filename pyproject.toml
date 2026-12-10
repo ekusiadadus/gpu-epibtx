@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-epibtx"
+version = "0.1.0"
+description = "CUDA implementation of the EPiBTx multi-agent path planner"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["gpu_epibtx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

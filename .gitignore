@@ -1,0 +1,39 @@
+# Local build, packaging, and test outputs
+/build/
+/build-*/
+/cmake-build-*/
+/dist/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+compile_commands.json
+*.so
+*.dylib
+*.dll
+*.pyd
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage*
+/htmlcov/
+/test-results/
+*.log
+
+# Local environments, reference checkouts, and experiment output
+/.venv/
+/venv/
+/.references/
+/artifacts/
+/reports/
+.env
+.env.*
+!.env.example
+
+# Editor and desktop metadata
+.idea/
+.vscode/
+.DS_Store
