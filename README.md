@@ -135,19 +135,20 @@ LD_LIBRARY_PATH=/usr/local/cuda/lib64 PYTHONPATH=. \
   python benchmarks/measure_contention.py --policy-library build/policy_load.so
 ```
 
-For 100 agents with weighted edges and obstacles at depth 5, the following
-end-to-end p95 values were measured over 20 plans per run. The 10-second
-measurement budget let both CUDA implementations finish.
+The CPU and CUDA planners ran on the same WSL 2 host with an RTX 2060 SUPER.
+Each workload used 20 measured plans with 100 agents and a 10-second budget.
 
-| GPU and workload | Single-thread CUDA search | Warp candidate search |
-| --- | ---: | ---: |
-| RTX 2060 SUPER on WSL 2 | 317 ms | 82 ms |
-| L4 with two other active GPU processes | 417 ms | 91 ms |
-| RTX 2060 SUPER with concurrent cuBLAS inference | 380 ms | 101 ms |
+| Workload | CPU p95 | CUDA p95 | Speedup |
+| --- | ---: | ---: | ---: |
+| Open grid, depth 3 | 19.7 ms | 13.4 ms | 1.47× |
+| Weighted edges and obstacles, depth 3 | 22.3 ms | 18.6 ms | 1.20× |
+| Weighted edges and obstacles, depth 5 | 215.9 ms | 82.1 ms | 2.63× |
 
-With a 200 ms budget in the same depth-5 workload, the optimized planner
-finished all 20 plans on each GPU. The completed horizon digests matched
-across both GPU hosts and the CPU reference.
+The CPU and CUDA planners produced identical horizons for all 60 measured
+plans. In the depth-5 workload, CUDA p95 was 90.6 ms on an L4 sharing the GPU
+with two active processes and 100.9 ms on the RTX 2060 SUPER with concurrent
+synthetic cuBLAS inference. With a 200 ms budget, CUDA finished all 20 depth-5
+plans on each GPU in the planning benchmark.
 
 ## License
 
